@@ -88,7 +88,8 @@ Cilium 还要求测试容器内 `/sys`、`/run/cilium` 等挂载具备 shared �
 
 安装脚本使用在线镜像拉取，不再强制下载缺失的镜像 tar 包；已有的
 `w7panel/images/*.tar` 仍可导入。Chart 先下载到 K3s 的 `server/static/charts`，
-再通过 Kubernetes API 提供给 Helm 安装任务。发布时必须包含 Chart 包：
+再通过 Kubernetes API 提供给 Helm 安装任务。安装器不再写入 K3s 的 systemd
+覆盖配置，也不在 Chart 安装后额外重启 K3s。发布时必须包含 Chart 包：
 
 ```bash
 helm package charts/w7panel --version 1.1.102 --app-version 1.1.102 --destination installer/charts

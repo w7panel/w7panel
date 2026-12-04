@@ -9,6 +9,8 @@ description: 使用 mkcert 为 w7panel.com 启动本地 HTTPS，在独立 system
 
 2026-11-25 K3s `v1.37.2+k3s1` 回归见 `tests/reports/2026-11-25-installer-k3s-1.37.md`：安装器当前引用的面板镜像 `1.1.106` 中，升级 Job 因旧 Higress CRD 与 Helm 的 `.spec.versions` 字段冲突而 `Failed 0/1`。2026-11-27 本地镜像回归见 `tests/reports/2026-11-27-installer-k3s-1.37-local-image.md`：面板自有 CRD 加 `--force-conflicts` 且跳过 HelmChart 管理的 Gateway API CRD 后，完整重装的安装器退出 0、官方升级 Job Complete 1/1、面板 HTTP 200；lego webhook 镜像拉取仍未完成。修复镜像未发布，正式安装器仍引用 `1.1.106`。
 
+2026-12-04 移除安装器的 K3s systemd drop-in 后，按本 Skill 在独立 Docker 容器中执行安装、官方卸载和全新工作目录重装。第一轮使用旧 registry 配置，因 cert-manager webhook 镜像就绪过晚，安装器等待面板 600 秒超时；第二轮使用用户更新的 registry 配置，安装器退出 0、面板 Helm Job 与升级 Job 均 Complete 1/1、面板 Pod Running 1/1、HTTP 200，且没有生成 drop-in。详见 `tests/reports/2026-12-04-installer-dropin.md`。测试容器保留供复查。
+
 同日报告的全新容器回归补充了资源限制：原样 installer 因并行测试容器的 I/O 负载和磁盘压力超时，镜像 GC 删除了预导入的本地镜像；隔离负载、调整该测试容器的 GC 阈值并重导入镜像后，Chart Helm Job Complete。首次升级 Job 因 cert-manager webhook 尚未就绪失败；同一 Chart 再次 Helm 升级产生的官方 Job Complete，面板 HTTP 200。此轮不算零干预的 installer 安装通过。
 
 - 优先独立、可丢弃的 privileged systemd Docker，不挂载宿主根目录，不使用宿主网络。镜像先确认 `/sbin/init` 存在。

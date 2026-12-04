@@ -1117,6 +1117,7 @@ helm upgrade --install w7panel ./charts/w7panel -n default \
 - 安装依赖 systemd、curl、wget、sudo、iproute2；嵌套容器安装 fuse-overlayfs 后可设置 `K3S_SNAPSHOTTER=fuse-overlayfs`，或使用较慢的 `native`（默认 `overlayfs`），并准备 `/sys`、`/run/cilium` 的 shared 挂载传播。
 - 使用 `helm package charts/w7panel --version 1.1.102 --app-version 1.1.102 --destination installer/charts` 补齐面板 Chart，manifest 的版本和路径须保持一致。
 - Chart 下载到 K3s 静态目录后安装；镜像默认在线拉取，支持导入已有 tar。
+- 安装器不再下发 K3s 的 systemd drop-in，也不在 Chart 安装后额外重启 K3s。
 - 完成安装脚本修改后记录版本日志，并在独立测试机执行安装、官方卸载、重新安装回归。
 
 - 安装资源静态回归：`bash -n installer/install.sh`、`python3 tests/check-installer-assets.py`。

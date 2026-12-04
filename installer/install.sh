@@ -213,29 +213,6 @@ etcPrivaterRegistry() {
     }
 }
 
-# 处理systemd配置
-etcSystemd() {
-    download_files "https://w7panel.com/installer/etc/k3s.service.d/override.conf"
-    local service_name="k3s"
-    if [ -n "$K3S_URL" ]; then
-        case "$K3S_NODE_NAME" in agent*) service_name="k3s-agent" ;; esac
-    fi
-    local target="/etc/systemd/system/${service_name}.service.d"
-    sudo mkdir -p "$target"
-    sudo cp ./w7panel/etc/k3s.service.d/override.conf "$target/override.conf"
-
-    # 重新加载 systemd 管理器配置
-    sudo systemctl daemon-reload || {
-        fatal "Failed to reload systemd manager configuration"
-    }
-
-    # 重启对应类型的服务
-    sudo systemctl restart "${service_name}.service" || {
-        fatal "Failed to restart ${service_name}.service"
-    }
-    info "${service_name}.service has been restarted successfully."
-}
-
 # 检查K3S是否已安装
 checkK3SInstalled() {
     info 'start check server is installed 检测k3s是否已安装'
@@ -542,7 +519,6 @@ main() {
         downloadResource
         importImages
         installHelmCharts
-        etcSystemd
         checkW7panelInstalled
     
         tips "=================================================================="
