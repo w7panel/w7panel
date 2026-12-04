@@ -2,33 +2,28 @@ mirrors:
   registry.local.w7.cc:
   docker.io:
     endpoint:
-      - "https://docker.m.daocloud.io"
-      - "https://docker.1panel.live"
+      - "https://registry.cdn.w7.cc"
+      - "https://mirror.ccs.tencentyun.com"
+      - "https://registry.cn-hangzhou.aliyuncs.com"
+  dhi.io:
+    endpoint:
+      - "https://dhi.registry.cdn.w7.cc"
   quay.io:
     endpoint:
-      - "https://quay.m.daocloud.io"
-      - "https://quay.dockerproxy.com"
+      - "https://quay.registry.cdn.w7.cc"
   gcr.io:
     endpoint:
-      - "https://gcr.m.daocloud.io"
-      - "https://gcr.dockerproxy.com"
+      - "https://gcr.registry.cdn.w7.cc"
   ghcr.io:
     endpoint:
-      - "https://ghcr.m.daocloud.io"
-      - "https://ghcr.dockerproxy.com"
-  k8s.gcr.io:
-    endpoint:
-      - "https://k8s-gcr.m.daocloud.io"
-      - "https://k8s.dockerproxy.com"
+      - "https://ghcr.registry.cdn.w7.cc"
   registry.k8s.io:
     endpoint:
-      - "https://k8s.m.daocloud.io"
-      - "https://k8s.dockerproxy.com"
+      - "https://k8s.registry.cdn.w7.cc"
   mcr.microsoft.com:
     endpoint:
-      - "https://mcr.m.daocloud.io"
-      - "https://mcr.dockerproxy.com"
+      - "https://mcr.registry.cdn.w7.cc"
   nvcr.io:
     endpoint:
-      - "https://nvcr.m.daocloud.io"
+      - "https://nvcr.registry.cdn.w7.cc"
   "*":
